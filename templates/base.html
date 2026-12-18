@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discover handmade pottery and traditional clay creations at Sri Ganapathy Pottery, Auroville.">
+  <title>{% block title %}{{ shop_name }}{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">SG</span><span><strong>Sri Ganapathy</strong><small> POTTERY · AUROVILLE</small></span></a>
+  <button class="menu-toggle" aria-label="Toggle navigation" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+  <nav class="nav-links">
+    <a href="{{ url_for('home') }}">Home</a><a href="{{ url_for('shop') }}">Shop</a>
+    <a href="{{ url_for('home') }}#visit">Visit Us</a>
+    <a href="{{ url_for('cart') }}">Cart <span class="cart-count">{{ cart_count }}</span></a>
+    {% if current_user.is_authenticated %}
+      <a href="{{ url_for('orders') }}">My Orders</a><a href="{{ url_for('customer_logout') }}">Logout</a>
+    {% else %}
+      <a href="{{ url_for('customer_login') }}">Login</a>
+    {% endif %}
+    <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark mode">◐</button>
+  </nav>
+</header>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}<div class="flash-wrap">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+{% endwith %}
+<main>{% block content %}{% endblock %}</main>
+<footer class="footer">
+  <div><a class="brand footer-brand" href="{{ url_for('home') }}"><span class="brand-mark">SG</span><span><strong>Sri Ganapathy Pottery</strong><small>ROOTED IN EARTH. CRAFTED WITH LOVE.</small></span></a><p>Traditional pottery, thoughtfully crafted in Auroville.</p></div>
+  <div><h4>Explore</h4><a href="{{ url_for('shop') }}">Shop all</a><a href="{{ url_for('home') }}#visit">Our location</a><a href="{{ url_for('cart') }}">Shopping cart</a></div>
+  <div><h4>Contact</h4><a href="tel:{{ shop_phone }}">{{ shop_phone }}</a><a href="https://wa.me/{{ whatsapp }}" target="_blank" rel="noopener">WhatsApp us</a><span>Auroville, Tamil Nadu 605101</span></div>
+  <div class="copyright">© {{ shop_name }} · Made with care in Auroville.</div>
+</footer>
+<a class="floating-wa" href="https://wa.me/{{ whatsapp }}?text=Hello%20Sri%20Ganapathy%20Pottery" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">✆</a>
+</body></html>
